@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan Raka &amp; Nadia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --maroon: #4a1f28;
+      --maroon-deep: #36151c;
+      --ivory: #f8f5f2;
+      --ivory-soft: #f0ebe6;
+      --ink: #2b1418;
+      --ink-muted: #5c4246;
+      --gold: #c5a059;
+      --green-active: #39a935;
+      --white: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --font-script: "Great Vibes", cursive;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #261015;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #261015;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .invitation-shell {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: var(--ivory);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sections */
+    .band {
+      position: relative;
+      padding: 56px 28px;
+      text-align: center;
+    }
+
+    .band--maroon {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .band--ivory {
+      background-color: var(--ivory);
+      color: var(--ink);
+    }
+
+    .band--ivory-soft {
+      background-color: var(--ivory-soft);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .heading-serif {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .script-title {
+      font-family: var(--font-script);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 36px;
+      margin-top: -1px;
+      margin-bottom: -1px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--maroon {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: 1px solid var(--maroon);
+    }
+
+    .btn--maroon:hover {
+      background-color: var(--maroon-deep);
+      border-color: var(--maroon-deep);
+    }
+
+    /* 1. Hero */
+    .hero {
+      padding: 72px 24px 56px;
+    }
+
+    .hero__names {
+      font-size: clamp(2.8rem, 11vw, 3.6rem);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .hero__date {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* 2. Quote & Main Photo */
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 340px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    .monogram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--maroon);
+      margin-bottom: 24px;
+    }
+
+    .monogram__divider {
+      width: 1px;
+      height: 28px;
+      background-color: var(--maroon);
+      opacity: 0.5;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--ivory-soft);
+      border: 1px solid rgba(74, 31, 40, 0.12);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 3. Couple & Countdown */
+    .intro-copy {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 330px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .couple-names {
+      margin-bottom: 48px;
+    }
+
+    .couple-names__item {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .couple-names__amp {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin: 10px 0;
+    }
+
+    .couple-names__sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+    }
+
+    .date-highlight {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 36px;
+    }
+
+    .date-highlight__main {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .countdown-box {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 12px 6px;
+    }
+
+    .countdown-box__num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .countdown-box__label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+    }
+
+    /* 4. Reception */
+    .reception-card__photo {
+      margin-bottom: 28px;
+    }
+
+    .event-time {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--maroon);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .venue-text {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    /* 5. Schedule */
+    .timeline {
+      list-style: none;
+      max-width: 280px;
+      margin: 28px auto 0;
+    }
+
+    .timeline__item {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(74, 31, 40, 0.14);
+    }
+
+    .timeline__item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline__time {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline__title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    /* 6. Dress Code */
+    .dresscode-label {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .dresscode-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* 7. Hadiah Digital & RSVP */
+    .action-block {
+      position: relative;
+      padding: 20px 0 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 36px;
+    }
+
+    .action-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+    }
+
+    .action-copy {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 320px;
+      margin: 0 auto 22px;
+    }
+
+    /* Satu wadah glass yang morph dari Pil -> Kartu Rekening (Slow & Smooth) */
+    .gift-morph {
+      position: relative;
+      display: inline-block;
+      width: 210px;
+      height: 52px;
+      border-radius: 26px;
+      background-color: rgba(34, 24, 27, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition:
+        width 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.75s ease;
+      will-change: width, height, border-radius;
+    }
+
+    /* State Terbuka (Kartu Lebar) */
+    .gift-morph.is-open {
+      width: 100%;
+      height: 225px;
+      border-radius: 18px;
+      background-color: rgba(34, 24, 27, 0.9);
+    }
+
+    /* Khusus kecepatan saat MENUTUP */
+    .gift-morph:not(.is-open) {
+      transition:
+        width 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.55s ease;
+    }
+
+    /* Lapisan Tombol Pil "KIRIM HADIAH" */
+    .gift-morph__trigger {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+    }
+
+    .gift-morph.is-open .gift-morph__trigger {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Lapisan Isi Rekening */
+    .gift-morph__content {
+      position: absolute;
+      inset: 0;
+      padding: 14px 18px 18px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition:
+        opacity 0.55s ease 0.22s,
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
+      z-index: 1;
+    }
+
+    .gift-morph.is-open .gift-morph__content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Saat menutup, isi menghilang perlahan sebelum kotak menyusut */
+    .gift-morph:not(.is-open) .gift-morph__content {
+      transition:
+        opacity 0.3s ease,
+        transform 0.45s ease;
+    }
+
+    .reveal-card__header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 2px;
+    }
+
+    .reveal-card__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin: -6px -8px -4px 0;
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 1.55rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .reveal-card__close:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .bank-badge {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: var(--white);
+      color: #0066ae;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .bank-badge--mandiri {
+      color: #003d79;
+      font-size: 0.62rem;
+    }
+
+    .bank-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bank-info__holder {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .bank-info__number {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .bank-copy-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .bank-copy-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .bank-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .bank-divider {
+      border: none;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.28);
+      margin: 4px 0 8px;
+    }
+
+    /* Form RSVP Langsung Tampil */
+    .rsvp-inline-form {
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .rsvp-input,
+    .rsvp-textarea {
+      width: 100%;
+      background-color: var(--white);
+      color: var(--ink);
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .rsvp-input {
+      min-height: 48px;
+    }
+
+    .rsvp-textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .rsvp-input::placeholder,
+    .rsvp-textarea::placeholder {
+      color: #8c7b7e;
+    }
+
+    .rsvp-status-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--white);
+      margin: 4px 0 10px;
+    }
+
+    .rsvp-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rsvp-choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .rsvp-choice-btn:hover {
+      background-color: #f3ece7;
+    }
+
+    .rsvp-choice-btn:active {
+      transform: scale(0.98);
+    }
+
+    .rsvp-choice-btn.is-active-hadir {
+      background-color: var(--green-active);
+      color: var(--white);
+    }
+
+    .rsvp-choice-btn.is-active-tidak {
+      background-color: #f46666;
+      color: #2b1418;
+      border-color: transparent;
+    }
+
+    /* Animated pop-up panel Jumlah Tamu */
+    .rsvp-guest-popup {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px) scale(0.98);
+      transition:
+        max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-bottom 0.3s ease;
+      margin-bottom: 0;
+    }
+
+    .rsvp-guest-popup.is-open {
+      max-height: 90px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      margin-bottom: 14px;
+    }
+
+    .guest-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: stretch;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .guest-row__label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      background-color: #bfa5a8;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .guest-row__select {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      padding: 10px 14px;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .rsvp-send-btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background-color: #d6cec8;
+      color: var(--maroon);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .rsvp-send-btn:hover {
+      background-color: #e6dfd9;
+    }
+
+    .rsvp-send-btn:active {
+      transform: scale(0.99);
+    }
+
+    .rsvp-error {
+      font-size: 0.82rem;
+      color: #ffd4d8;
+      margin: -8px 0 12px;
+      display: none;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 24px 48px;
+      background-color: var(--maroon-deep);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .site-footer__names {
+      font-size: 2.3rem;
+      margin-top: 8px;
+    }
+
+    /* Tombol Musik Mengambang */
+    .music-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(54, 21, 28, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      z-index: 999;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      background-color: var(--maroon);
+      transform: scale(1.06);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .music-toggle.is-playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation-shell">
+    <!-- 1. Hero -->
+    <header class="band band--maroon hero">
+      <p class="eyebrow">The Wedding Of</p>
+      <h1 class="script-title hero__names">Raka &amp; Nadia</h1>
+      <p class="hero__date">28 . 06 . 2026</p>
+    </header>
+
+    <!-- Wave: Maroon to Ivory -->
+    <svg class="wave-divider" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="480" height="40" fill="#4a1f28" />
+      <path d="M0,18 C120,42 360,-4 480,20 L480,40 L0,40 Z" fill="#f8f5f2" />
+    </svg>
+
+    <!-- 2. Quote & Main Photo -->
+    <section class="band band--ivory" aria-label="Kutipan dan foto utama">
+      <p class="quote-text">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya."
+      </p>
+      <div class="monogram" aria-hidden="true">
+        <span>R</span>
+        <span class="monogram__divider"></span>
+        <span>N</span>
+      </div>
+      <div class="photo-frame" style="aspect-ratio: 4 / 5;">
+        <img
+          src="Rectangle 9.png"
+          alt="Foto prewedding Raka dan Nadia"
+          width="640"
+          height="800"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <!-- Wave: Ivory to Maroon -->
+    <svg class="wave-divider" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="480" height="40" fill="#f8f5f2" />
+      <path d="M0,22 C160,-2 320,42 480,16 L480,40 L0,40 Z" fill="#4a1f28" />
+    </svg>
+
+    <!-- 3. Mempelai & Countdown -->
+    <section class="band band--maroon" id="mempelai" aria-label="Profil mempelai dan hitung mundur">
+      <p class="intro-copy">
+        Dengan memohon rahmat Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.
+      </p>
+
+      <div class="couple-names">
+        <div>
+          <p class="couple-names__item">Raka</p>
+          <p class="couple-names__sub">Putra dari [Nama Ayah] &amp; [Nama Ibu]</p>
+        </div>
+        <p class="couple-names__amp" aria-hidden="true">&amp;</p>
+        <div>
+          <p class="couple-names__item">Nadia</p>
+          <p class="couple-names__sub">Putri dari [Nama Ayah] &amp; [Nama Ibu]</p>
+        </div>
+      </div>
+
+      <div class="date-highlight">
+        <p class="eyebrow">Save The Date</p>
+        <p class="date-highlight__main">Minggu 06 2026</p>
+        <p class="eyebrow" style="margin-bottom: 0;">28 Juni 2026</p>
+
+        <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Hitung mundur menuju hari pernikahan">
+          <div class="countdown-box">
+            <span class="countdown-box__num" id="cd-days">00</span>
+            <span class="countdown-box__label">Hari</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-box__num" id="cd-hours">00</span>
+            <span class="countdown-box__label">Jam</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-box__num" id="cd-minutes">00</span>
+            <span class="countdown-box__label">Menit</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-box__num" id="cd-seconds">00</span>
+            <span class="countdown-box__label">Detik</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave: Maroon to Ivory -->
+    <svg class="wave-divider" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="480" height="40" fill="#4a1f28" />
+      <path d="M0,14 C140,42 340,0 480,22 L480,40 L0,40 Z" fill="#f8f5f2" />
+    </svg>
+
+    <!-- 4. Resepsi Pernikahan -->
+    <section class="band band--ivory" id="acara" aria-label="Detail resepsi pernikahan">
+      <div class="photo-frame reception-card__photo" style="aspect-ratio: 4 / 5;">
+        <img
+          src="Rectangle 17.png"
+          alt="Detail cincin dan buket bunga pernikahan Raka dan Nadia"
+          width="640"
+          height="800"
+          loading="lazy"
+        />
+      </div>
+
+      <p class="event-time">11:00 - 15:00 WIB</p>
+      <h2 class="heading-serif">Resepsi Pernikahan</h2>
+      <p class="venue-text">
+        ASTON Purwokerto Hotel &amp; Convention Center<br />
+        Jl. Overste Isdiman No.33, Glempang, Bancarkembar, Kec. Purwokerto Utara, Kabupaten Banyumas, Jawa Tengah 53114
+      </p>
+      <a
+        href="https://maps.app.goo.gl/XKYk633XocvMbfaA7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--maroon"
+      >
+        Buka Google Maps
+      </a>
+    </section>
+
+    <!-- 5. Susunan Acara -->
+    <section class="band band--ivory-soft" id="rundown" aria-label="Susunan acara">
+      <h2 class="heading-serif">Susunan Acara</h2>
+      <ul class="timeline">
+        <li class="timeline__item">
+          <span class="timeline__time">08:00 WIB</span>
+          <span class="timeline__title">Akad Nikah</span>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__time">11:00 WIB</span>
+          <span class="timeline__title">Resepsi</span>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__time">12:30 WIB</span>
+          <span class="timeline__title">Jamuan Makan</span>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__time">15:00 WIB</span>
+          <span class="timeline__title">Penutupan</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Dress Code -->
+    <section class="band band--ivory" id="dresscode" aria-label="Ketentuan busana">
+      <h2 class="heading-serif">Dress Code</h2>
+      <p class="dresscode-label">Formal</p>
+      <p class="dresscode-note">
+        Kami mengundang tamu untuk mengenakan busana bernuansa hangat atau netral dan menghindari warna putih.
+      </p>
+    </section>
+
+    <!-- Wave: Ivory to Maroon -->
+    <svg class="wave-divider" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="480" height="40" fill="#f8f5f2" />
+      <path d="M0,20 C150,0 330,42 480,16 L480,40 L0,40 Z" fill="#4a1f28" />
+    </svg>
+
+    <!-- 7. Hadiah Digital & RSVP -->
+    <section class="band band--maroon" id="rsvp" aria-label="Hadiah digital dan konfirmasi kehadiran">
+      <!-- HADIAH DIGITAL -->
+      <div class="action-block">
+        <h2 class="heading-serif">Hadiah Digital</h2>
+        <p class="action-copy">
+          Kehadiran dan doa restu Anda merupakan karunia terindah bagi kami.
+        </p>
+
+        <div class="gift-morph" id="gift-morph">
+          <button
+            type="button"
+            class="gift-morph__trigger"
+            id="open-gift-btn"
+            aria-expanded="false"
+            aria-controls="gift-card"
+          >
+            Kirim Hadiah
+          </button>
+
+          <div class="gift-morph__content" id="gift-card" role="region" aria-label="Daftar rekening hadiah digital">
+            <div class="reveal-card__header">
+              <button type="button" class="reveal-card__close" id="close-gift-btn" aria-label="Tutup daftar rekening">&times;</button>
+            </div>
+
+            <div class="bank-row">
+              <div class="bank-badge" aria-hidden="true">BCA</div>
+              <div class="bank-info">
+                <p class="bank-info__holder">ALROY DAIVA SURYADI</p>
+                <p class="bank-info__number">0463443057</p>
+              </div>
+              <button type="button" class="bank-copy-btn" data-copy="0463443057" aria-label="Salin nomor rekening BCA">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <hr class="bank-divider" />
+
+            <div class="bank-row">
+              <div class="bank-badge bank-badge--mandiri" aria-hidden="true">MANDIRI</div>
+              <div class="bank-info">
+                <p class="bank-info__holder">[NAMA LENGKAP NADIA]</p>
+                <p class="bank-info__number">0987654321</p>
+              </div>
+              <button type="button" class="bank-copy-btn" data-copy="0987654321" aria-label="Salin nomor rekening Mandiri">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="feedback-box" id="copy-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UCAPAN & RSVP (Langsung Tampil Tanpa Tombol Pembuka) -->
+      <div class="action-block">
+        <h2 class="script-title" style="font-size: 2.3rem; margin-bottom: 10px;">Ucapan &amp; rsvp</h2>
+        <p class="action-copy" style="font-family: var(--font-serif); font-style: italic; font-size: 1rem;">
+          Untuk kenyamanan bersama, resepsi akan menggunakan sistem seating arrangement. Mohon melakukan konfirmasi kehadiran melalui RSVP.
+        </p>
+
+        <form class="rsvp-inline-form" id="rsvp-form" novalidate>
+          <label class="sr-only" for="guest-name">Nama</label>
+          <input
+            type="text"
+            id="guest-name"
+            class="rsvp-input"
+            placeholder="Nama"
+            required
+          />
+          <p class="rsvp-error" id="name-error">Mohon isi nama Anda terlebih dahulu.</p>
+
+          <label class="sr-only" for="guest-message">Berikan Ucapan dan Doa</label>
+          <textarea
+            id="guest-message"
+            class="rsvp-textarea"
+            placeholder="Berikan Ucapan &amp; Do'a"
+          ></textarea>
+
+          <span class="rsvp-status-label">Konfirmasi Kehadiran ?</span>
+          <div class="rsvp-choices" role="radiogroup" aria-label="Pilih status kehadiran">
+            <button
+              type="button"
+              class="rsvp-choice-btn"
+              data-status="hadir"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">&#10003;</span> Hadir
+            </button>
+            <button
+              type="button"
+              class="rsvp-choice-btn"
+              data-status="tidak-hadir"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">&times;</span> Tidak Hadir
+            </button>
+          </div>
+          <p class="rsvp-error" id="status-error">Silakan pilih Hadir atau Tidak Hadir.</p>
+
+          <!-- Pop-up animasi Jumlah Tamu (muncul saat memilih Hadir) -->
+          <div class="rsvp-guest-popup" id="guest-popup" aria-hidden="true">
+            <div class="guest-row">
+              <label class="guest-row__label" for="guest-count">Jumlah Tamu</label>
+              <select id="guest-count" class="guest-row__select">
+                <option value="1">1 Tamu</option>
+                <option value="2">2 Tamu</option>
+                <option value="3">3 Tamu</option>
+                <option value="4">4 Tamu</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="rsvp-send-btn">Send</button>
+          <div class="feedback-box" id="rsvp-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="eyebrow" style="margin-bottom: 4px;">Sampai Jumpa di Hari Bahagia Kami</p>
+      <p class="script-title site-footer__names">Raka &amp; Nadia</p>
+    </footer>
+  </main>
+
+  <!-- Musik Latar Custom -->
+  <audio id="bg-music" loop preload="auto">
+    <!-- Ganti "lagu.mp3" dengan nama file lagu Anda -->
+    <source src="yungkai.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button
+    type="button"
+    class="music-toggle"
+    id="music-toggle"
+    aria-label="Putar atau jeda musik latar"
+    aria-pressed="false"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="2.5"></circle>
+      <path d="M12 3a9 9 0 0 1 9 9"></path>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      // 1. Countdown Timer (Target: 28 Juni 2026 08:00 WIB)
+      const targetDate = new Date("2026-06-28T08:00:00+07:00").getTime();
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMinutes = document.getElementById("cd-minutes");
+      const elSeconds = document.getElementById("cd-seconds");
+
+      function updateCountdown() {
+        const diff = targetDate - Date.now();
+        if (diff <= 0) {
+          elDays.textContent = "00";
+          elHours.textContent = "00";
+          elMinutes.textContent = "00";
+          elSeconds.textContent = "00";
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, "0");
+        elHours.textContent = String(hours).padStart(2, "0");
+        elMinutes.textContent = String(minutes).padStart(2, "0");
+        elSeconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 2. Morph Hadiah Digital: Pil <-> Kartu Rekening
+      const giftMorph = document.getElementById("gift-morph");
+      const openGiftBtn = document.getElementById("open-gift-btn");
+      const closeGiftBtn = document.getElementById("close-gift-btn");
+
+      openGiftBtn.addEventListener("click", () => {
+        giftMorph.classList.add("is-open");
+        openGiftBtn.setAttribute("aria-expanded", "true");
+      });
+
+      closeGiftBtn.addEventListener("click", () => {
+        giftMorph.classList.remove("is-open");
+        openGiftBtn.setAttribute("aria-expanded", "false");
+        openGiftBtn.focus();
+      });
+
+      // Escape menutup kartu Hadiah Digital yang sedang terbuka
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && giftMorph.classList.contains("is-open")) {
+          closeGiftBtn.click();
+        }
+      });
+
+      // 3. Salin nomor rekening
+      const copyFeedback = document.getElementById("copy-feedback");
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const num = btn.getAttribute("data-copy");
+          try {
+            await navigator.clipboard.writeText(num);
+            copyFeedback.textContent = "Nomor rekening berhasil disalin: " + num;
+          } catch {
+            copyFeedback.textContent = "Salin manual nomor rekening: " + num;
+          }
+          copyFeedback.style.display = "block";
+        });
+      });
+
+      // 4. RSVP Inline Form + Pop-up Animasi Jumlah Tamu
+      const rsvpForm = document.getElementById("rsvp-form");
+      const guestName = document.getElementById("guest-name");
+      const guestMessage = document.getElementById("guest-message");
+      const guestCount = document.getElementById("guest-count");
+      const guestPopup = document.getElementById("guest-popup");
+      const nameError = document.getElementById("name-error");
+      const statusError = document.getElementById("status-error");
+      const rsvpFeedback = document.getElementById("rsvp-feedback");
+      const choiceButtons = document.querySelectorAll(".rsvp-choice-btn");
+      let selectedStatus = null;
+
+      choiceButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStatus = btn.getAttribute("data-status");
+          statusError.style.display = "none";
+
+          choiceButtons.forEach((b) => {
+            const isThis = b === btn;
+            b.classList.remove("is-active-hadir", "is-active-tidak");
+            b.setAttribute("aria-pressed", String(isThis));
+            if (isThis) {
+              b.classList.add(selectedStatus === "hadir" ? "is-active-hadir" : "is-active-tidak");
+            }
+          });
+
+          const showGuests = selectedStatus === "hadir";
+          guestPopup.classList.toggle("is-open", showGuests);
+          guestPopup.setAttribute("aria-hidden", String(!showGuests));
+        });
+      });
+
+      rsvpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = guestName.value.trim();
+
+        if (!nameVal) {
+          nameError.style.display = "block";
+          guestName.focus();
+          return;
+        }
+        nameError.style.display = "none";
+
+        if (!selectedStatus) {
+          statusError.style.display = "block";
+          return;
+        }
+        statusError.style.display = "none";
+
+        const entry = {
+          name: nameVal,
+          message: guestMessage.value.trim(),
+          status: selectedStatus,
+          guests: selectedStatus === "hadir" ? guestCount.value : "0",
+          savedAt: new Date().toISOString()
+        };
+
+        try {
+          const existing = JSON.parse(localStorage.getItem("raka_nadia_rsvp") || "[]");
+          existing.push(entry);
+          localStorage.setItem("raka_nadia_rsvp", JSON.stringify(existing));
+        } catch {
+          // Abaikan jika browser membatasi localStorage
+        }
+
+        rsvpFeedback.textContent =
+          selectedStatus === "hadir"
+            ? `Terima kasih, ${entry.name}. Konfirmasi hadir (${entry.guests} tamu) dan ucapan Anda sudah tersimpan.`
+            : `Terima kasih, ${entry.name}. Doa dan ucapan Anda sangat berarti bagi kami.`;
+        rsvpFeedback.style.display = "block";
+
+        rsvpForm.reset();
+        selectedStatus = null;
+        choiceButtons.forEach((b) => {
+          b.classList.remove("is-active-hadir", "is-active-tidak");
+          b.setAttribute("aria-pressed", "false");
+        });
+        guestPopup.classList.remove("is-open");
+        guestPopup.setAttribute("aria-hidden", "true");
+      });
+
+      // 5. Kontrol Musik Latar Custom
+      const bgMusic = document.getElementById("bg-music");
+      const musicToggle = document.getElementById("music-toggle");
+      let isPlaying = false;
+
+      function setMusicState(playing) {
+        isPlaying = playing;
+        musicToggle.classList.toggle("is-playing", playing);
+        musicToggle.setAttribute("aria-pressed", String(playing));
+      }
+
+      musicToggle.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          bgMusic.play().then(() => setMusicState(true)).catch(() => {});
+        } else {
+          bgMusic.pause();
+          setMusicState(false);
+        }
+      });
+
+      function autoStartMusic() {
+        if (!isPlaying && bgMusic.paused) {
+          bgMusic.play().then(() => setMusicState(true)).catch(() => {});
+        }
+        document.removeEventListener("click", autoStartMusic);
+        document.removeEventListener("touchstart", autoStartMusic);
+      }
+
+      document.addEventListener("click", autoStartMusic, { once: true });
+      document.addEventListener("touchstart", autoStartMusic, { once: true });
+    })();
+  </script>
+</body>
+</html>
